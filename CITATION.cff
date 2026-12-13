@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the Zenodo preprint below."
+title: "Almost full multiplicative rank for shifted products of coprime powers"
+abstract: >-
+  Let A and B be coprime integers, each at least 2.  The k products A^s B^(k-s)
+  generate a multiplicative group of rank at most two, so no three of them are
+  multiplicatively independent.  Subtracting one changes this completely: the
+  integers A^s B^(k-s) - 1 have multiplicative rank k - o(k) as k tends to
+  infinity, uniformly in A and B.  The paper proves a joint estimate for f
+  families of shifted products |U A^u B^v - C_r| with ordered exponent offsets
+  and bounded shifts coprime to AB: for N = fk the relative rank deficiency is
+  O((f^4 log log k / log k)^(1/22)) with an absolute implied constant.  The
+  proof bounds the number of large entries in a weighted Gram matrix of prime
+  valuations by an auxiliary polynomial argument, and controls the space of
+  relations by orthogonal projection; it uses no form of the Subspace Theorem.
+  As a corollary, if the division exponents of a positive odd Collatz
+  trajectory begin with k copies of a word of fixed length d and x_d is not
+  x_0, then the first kd odd states have multiplicative rank kd - o(kd).  This
+  is an unrefereed preprint.  It claims no priority and says nothing about the
+  Collatz conjecture.
+type: article
+authors:
+  - given-names: Elias
+    family-names: "De Jesús"
+    orcid: "https://orcid.org/0009-0007-0190-9143"
+doi: 10.5281/zenodo.25156351
+date-released: 2026-12-13
+license: CC-BY-4.0
+url: "https://doi.org/10.5281/zenodo.25156351"
+repository-code: "https://github.com/innerlightr-wq/shifted-products-multiplicative-rank"
+keywords:
+  - multiplicative rank
+  - shifted S-units
+  - greatest common divisor
+  - S-unit equation
+  - auxiliary polynomial
+  - prime valuation matrix
+  - Collatz conjecture
+  - division-exponent word
+preferred-citation:
+  type: article
+  title: "Almost full multiplicative rank for shifted products of coprime powers"
+  authors:
+    - given-names: Elias
+      family-names: "De Jesús"
+      orcid: "https://orcid.org/0009-0007-0190-9143"
+  doi: 10.5281/zenodo.25156351
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo

@@ -1,0 +1,223 @@
+1. the control  A=5, B=2, k=3
+   X_s = |5^s 2^(3-s) - 1| = [7, 19, 49]
+   rank = 2 of 3, so the deficiency is 1
+   hence exact full rank is false and only an asymptotic claim is
+   possible; this is why the theorem is stated with o(k).
+
+2. structural facts of the array
+   A=5,B=2,D=1,E=1,k=6,f=1,U=1,C=[1]: all facts hold
+   A=3,B=2,D=3,E=5,k=6,f=3,U=1,C=[1, 5, 7]: all facts hold
+   A=15,B=4,D=2,E=3,k=5,f=2,U=-3,C=[7, -11]: all facts hold
+   A=10,B=21,D=2,E=2,k=5,f=2,U=7,C=[11, 13]: all facts hold
+   A=3,B=2,D=2,E=7,k=5,f=2,U=9,C=[-25, 49]: all facts hold
+   control A=15,C=5: 4 positions with u>=1 where a prime of A divides X, so Lemma 2.1(iv) FAILS without coprimality.
+   This bounds no rank; necessity for the theorem is NOT claimed.
+
+3. rank of the array, over a spread of admissible data
+      A   B  D  E   k  f    U    N  rank  defic
+      3   2  1  1   6  1    1    6     6      0
+      3   2  1  1  10  1    1   10    10      0
+      3   2  1  1  12  1    1   12    12      0
+      5   2  1  1   6  1    1    6     6      0
+      5   2  1  1  10  1    1   10    10      0
+      5   2  1  1  12  1    1   12    12      0
+      2   3  1  1   6  1    1    6     6      0
+      2   3  1  1  10  1    1   10    10      0
+      2   3  1  1  12  1    1   12    12      0
+      2   5  1  1   6  1    1    6     6      0
+      2   5  1  1  10  1    1   10    10      0
+      2   5  1  1  12  1    1   12    12      0
+     15   4  1  1   6  1    1    6     6      0
+     15   4  1  1  10  1    1   10    10      0
+     15   4  1  1  12  1    1   12    12      0
+     10  21  1  1   6  1    1    6     6      0
+     10  21  1  1  10  1    1   10    10      0
+     10  21  1  1  12  1    1   12    12      0
+      9   8  1  1   6  1    1    6     6      0
+      9   8  1  1  10  1    1   10    10      0
+      9   8  1  1  12  1    1   12    12      0
+     25   6  1  1   6  1    1    6     6      0
+     25   6  1  1  10  1    1   10    10      0
+     25   6  1  1  12  1    1   12    12      0
+      3   2  3  5   8  3    1   24    24      0
+      3   2  3  5  10  3    1   30    30      0
+      3   2  2  3  10  2   -1   20    20      0
+      5   2  1  1  12  1    7   12    12      0
+      5   2  1  1  12  1   -7   12    12      0
+     15   4  2  3   8  2   -3   16    16      0
+     10  21  2  2   8  2    7   16    16      0
+      3   2  2  7   8  2    9   16    16      0
+   largest deficiency observed: 0
+   deficiency is small and does not grow with N in these samples;
+   it is NOT always zero (section 1), so o(N) is the right claim.
+
+4. the weighted line bound  sum_line B_ij <= 2 log M
+   420 nonempty lines with at least two pairs, all bounds hold
+
+5. the Collatz reduction, on actual odd trajectories
+         x_0  d             w  k   E           U   ok
+          15  1          (1,)  3   1           2  yes
+          31  1          (1,)  4   1           2  yes
+          47  1          (1,)  3   1           6  yes
+          63  1          (1,)  5   1           2  yes
+          79  1          (1,)  3   1          10  yes
+          95  1          (1,)  4   1           6  yes
+         111  1          (1,)  3   1          14  yes
+         127  1          (1,)  6   1           2  yes
+         127  2        (1, 1)  3   2          10  yes
+         129  1          (2,)  3   2          -2  yes
+   rank effect of the common multiplier |3^d - 2^E|:
+      x_0=127, d=1, k=6: rank 6 -> 6 after multiplying
+      x_0=1023, d=3, k=3: rank 9 -> 9 after multiplying
+      x_0=8191, d=3, k=4: rank 12 -> 12 after multiplying
+      x_0=2047, d=1, k=10: rank 10 -> 10 after multiplying
+
+6. restoring the common factors g_r costs at most f
+   A=5,B=2,f=1,U=7,C=[49]: rank 10 (normalised) vs 10 (raw), difference 0
+   A=3,B=2,f=2,U=15,C=[25, -45]: rank 20 (normalised) vs 20 (raw), difference 0
+
+7. the constant chain of the Size step, 1 <= m <= 200,000
+   all four links hold for every m in 1..200,000
+   tightest link (d) at m=4489: ratio 44 m^1.5 / (T H) = 0.9918528
+   the sufficient comparison (125m/L) log(L^2+1) < log(L+1) holds at
+   L = 250m for every m <= 4,000, so the earlier draft's claim that the
+   pigeonhole FAILS for L <= 250m was false and has been removed;
+   it also holds at L = (T+1)^2, which is what the proof uses
+
+8. the three regressions of this pass
+   A  offset witness A=3,B=2,D=2,E=4,(i,j)=(1,0): at k=2, X = 767 > 512 = 2|U|Q^k.
+      Refuted for k = 2..30.  Corrected bound holds; log X <= 3H intact.
+   B  witness A=3,B=2,k=2,U=C=1: z = [3, 5], and 3 | A divides z at u = 0.
+      Corrected pair statement verified on 3,744 distinct pairs.
+   C  summation witness eta=1/2, k=4: true sum 11 vs old bound 10.
+      Corrected chain verified on 14,280 (k,eta) pairs; the TOTAL short
+      weight 2*eta*N*H is unchanged, so (10) and the 1/22 rate stand.
+
+9. Remark 8.1 (growing phases) and the items of Remark 6.3
+   54 (f,k) pairs: X_(0,r) = 7^r for r=1..f, measured rank 1, so
+   the deficiency is at least f-1 (largest tried: 10).
+   with k = 3^(f^5) the ratio f^4 loglog k / log k -> 0 (0.004200 at f = 10,001), so (1) is nontrivial there while the
+   ABSOLUTE deficiency is unbounded.  (1) is therefore stated relatively.
+   orbit of 1 under (2): rank 0, so the hypothesis x_d != x_0 is needed.
+   orbit of 5, exponents 4,2,2,...: one edit of (2)^k, x_1 != x_0, yet
+   the states 5,1,1,... have measured rank 1.
+
+10. the five statements corrected in the final pass
+   a  {2,3,6} and {2,3,6,6} both have rank 2: the duplicated column
+      raised the rank by ZERO, so 'raises the rank once' was wrong.
+   b  U = C_1 = 5: every Y = 3^s 2^(k-s) lies in <2,3>, which contains
+      neither 5 nor -1, so the old necessity claim was wrong.
+      with C_r = U for all r, G = <A,B> has rank 2 whatever f is, so
+      'its rank grows with f' was wrong too.
+      G = <A,B,U/C_1,...,U/C_f> contains every Y: 1,120 entries.
+   c  (3, 2/3) lies on the 1-dimensional translate y1 y2 = 2 and is
+      multiplicatively independent, so 'the positive-dimensional part
+      is where u,v are dependent' was FALSE and has been removed.
+   d  the example keeps v_3(Y-1) = v_3(z); and in 30 sweep cases
+      every prime of AB dividing z had pi | A and u = 0, so only
+      AUTOMATIC coprimality fails -- 'cannot be dropped' overclaimed.
+   e  2 values of m below 300,000 give eps = 1/2: [65536, 65552]
+      so 'forces m = 65536' was wrong; the paper now says 'for example'.
+   f  v_p(lambda_e) <= floor(log2 L) = J holds, and in 6 of 6 calibrations
+      L is not a power of two, so 'log2 L <= J' is strictly FALSE --
+      this is the Lemma 4.1 wording published on Zenodo.
+   the rank unit lost to the common multiplier is 1/(fk) <= 1/k.
+
+          84  10: the Corollary 6.1 error 1/(fk) is at most 1/k
+           1  10a: appending a second copy of 6 leaves the rank at 2
+           1  10a: {2,3,6} has rank 2
+           1  10a: {2,3} already has rank 2
+           7  10b: C_r = U for every r is admissible
+       1,120  10b: Y = (U/C_r) A^u B^v, so G contains every Y
+         324  10b: Y_{s,1} = 3^s 2^{k-s}, so every Y lies in <2,3>
+           7  10b: every U/C_r = 1, so G = <A,B> has rank 2 for every f
+         324  10b: neither 5 nor a sign is needed in a containing group
+           1  10b: the U = C_1 = 5 example is admissible
+           3  10c: the pair lies on the translate y1 y2 = c
+           3  10c: yet the pair is multiplicatively INDEPENDENT
+           1  10d: Y is still a 3-adic unit, because u = 0 kills A^u
+           1  10d: Y_{0,1} = 4
+           1  10d: pi = 3 divides A and divides z at u = 0 (not automatic)
+          30  10d: pi | AB and pi | z force pi | A and u = 0
+           1  10d: v_3(Y-1) = 1 = v_3(z): the CONCLUSION of Lemma 2.4 survives
+           1  10e: T = 4096 at m = 65536 and T = 4097 at m = 65552
+           1  10e: both m = 65536 and m = 65552 give epsilon = 1/2
+           1  10e: epsilon = 1/2 does NOT determine m
+           6  10f: J = floor(log2 L) by bit_length
+           6  10f: L > 2^J, i.e. log2 L > J, so 'log2 L <= J' is FALSE
+           6  10f: the bound J is attained at lambda = 2^J
+         144  10f: v_p(lambda_e) <= floor(log2 L) = J for 0 < |lambda_e| <= L
+          10  2^{kE} divides (3^d-2^E)x_0 + c_0
+           1  49 = 7^2
+           1  6.3: T(1) = 1 with exponent 2
+           1  6.3: the exponents of 5 are 4,2,2,2,...
+           3  6.3: the first k states 5,1,1,... have rank one
+           1  6.3: the states of the orbit of 1 have rank 0, so x_d != x_0 is needed
+           1  6.3: x_1 != x_0 for the orbit of 5
+          54  8.1: X_{0,r} = 7^r, so the first f columns have rank one
+          54  8.1: every shift C_r is positive
+           4  8.1: f^4 loglog k / log k decreases along k = 3^(f^5)
+           1  8.1: f^4 loglog k = o(log k) along k = 3^(f^5)
+          54  8.1: gcd(C_r, 6) = 1
+          54  8.1: offsets strictly increasing in the same order, i_f<D, j_f<E
+          54  8.1: the measured rank of those f columns is exactly 1
+          54  8.1: |C_r| <= Q^2
+           5  A and B coprime
+          29  A: X <= 2 e^(2H)
+          29  A: log X <= 3H survives, so nothing moves
+          29  A: the corrected bound |U|Q^(k+1) <= e^(2H) holds
+          29  A: the earlier draft's bound X <= 2|U|Q^k is FALSE
+           1  A: the witness has Q = 16
+           1  A: the witness satisfies the hypotheses of Theorem 1.2
+          10  A_0 != 0 if and only if x_d != x_0
+          10  A_0 = 2^E (x_d - x_0)
+           1  B: but the gcd of the two distinct entries is prime to AB
+       3,744  B: every prime of gcd(z_a,z_b) misses AB for a != b
+           1  B: the earlier draft's claim 'pi | z => pi does not divide AB' is FALSE
+           1  B: the witness gives z = 3, 5
+          91  B_ij <= log gcd(z_i, z_j)
+      14,280  C: 2 k floor(eta k) <= 2 eta k^2, so the total stays 2 eta N H
+           1  C: at eta=1/2, k=4 the true sum of (k+l) is 11
+      14,280  C: corrected bound sum(k+l) <= 2 k floor(eta k)
+           1  C: the earlier draft's bound evaluates to 10
+           1  C: the earlier draft's estimate 11 <= 10 is FALSE
+           1  Size step (a): L = (T+1)^2 > 256 m
+           1  Size step (b): (2m+2) log(T+1) <= 4m log(17 sqrt m + 1)
+           1  Size step (c): 4m log(17 sqrt m + 1) <= 44 m^(3/2)
+           1  Size step (d): 44 m^(3/2) <= T H  for H >= 4m log 2
+           1  Size step: log|Z| <= 5TH contradicts log|Z| >= 8TH
+          10  U is nonzero
+          54  X_{s,r} <= 2 e^(2H)
+          54  X_{s,r} nonzero
+           1  control values are 7, 19, 49
+           1  control: gcd(C_1, AB) = 5 is not 1
+           1  control: without coprimality, 5 | X at u >= 1 (Lemma 2.1(iv) fails; no rank claim)
+          54  g_r divides X_{s,r}, with no conditional
+           5  gcd(C_r, AB) = 1
+          54  gcd(X_{s,r}, C_r) = g_r
+          54  log X_{s,r} <= 3H  (used downstream)
+          64  no prime of B divides X
+           5  offsets strictly increasing in the same order, i_f<D, j_f<E
+       4,000  pigeonhole comparison HOLDS at L = 250m (refutes the old claim)
+       4,000  pigeonhole comparison holds at L = (T+1)^2
+          67  primes of A divide X only at u = 0
+           1  rank sweep completed
+          54  reduced numerator of Y_{s,r} - 1 is exactly z_{s,r}
+           2  restoring g_r changes the rank by at most f
+         324  sum over a line of B_ij <= 2 log M (both coefficients nonzero)
+         303  the 2x2 valuation determinant is strictly positive
+           4  the common multiplier changes the rank by at most one
+           1  the control has rank two, not three
+          10  the identity holds at every selected position
+           5  u = 0 only at the start
+           5  u strictly increasing in lexicographic (s,r)
+           5  v >= 1 throughout
+           5  v strictly decreasing in lexicographic (s,r)
+           5  |C_r| <= Q^2
+          40  |U 3^{sd+r} 2^{(k-s)E-S_r} - c_r| = |3^d-2^E| x_{sd+r}
+          54  |U| Q^(k+1) <= e^(2H)
+          54  |U|A^u B^v <= |U| Q^(k+1)
+
+ALL 44,267 CHECKS PASSED
+These are finite identities and finite inequalities. They do not
+establish any asymptotic statement.

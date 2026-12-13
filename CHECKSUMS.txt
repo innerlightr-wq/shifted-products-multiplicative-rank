@@ -1,0 +1,32 @@
+SHA-256 checksums for the principal artifacts
+
+Almost full multiplicative rank for shifted products of coprime powers
+Elias De Jesus - https://doi.org/10.5281/zenodo.25156351
+
+Verify with:   sha256sum -c CHECKSUMS.txt
+
+----------------------------------------------------------------------
+
+75c059758bc9e687b3526532a093cf573faa124211c134a4bf3033d6b616f031  paper/shifted-rank.pdf
+82cc8255f9091f8f5f96a3e90143b4fd7f4b67b9211f873214cfbe755838d0d0  paper/shifted-rank.tex
+b6fcb7beaae04025570033a7073b53828b596ac4d2df0be997f2baa8eddd9df4  verification/verify_shifted_rank.py
+7287a2eae001bd46c22a4e1a47eb9c3ef08428da0dd994f93de8055c24e8205b  verification/verify_output.txt
+7b09d006e82925a31bf3c79ae3fceb313e0aba13d898529ba6b7e44b97e26d75  verification/run_all.sh
+
+----------------------------------------------------------------------
+
+paper/shifted-rank.pdf is the published Zenodo attachment
+(named shifted-rank-corrected.pdf there), preserved byte-for-byte:
+
+  MD5      480ad7ce3086e207f0d95deb5ae12f1a
+  size     677098 bytes
+  pages    10
+
+Rebuilding paper/shifted-rank.tex does NOT reproduce those bytes:
+pdfTeX embeds a build timestamp and font subsets.  The TEXT LAYER is
+identical, line for line, 627 lines.  Compare with pdftotext -layout,
+not with sha256sum.
+
+verification/verify_output.txt is reproduced byte-for-byte by
+  python3 verification/verify_shifted_rank.py
+on Python 3.11+ (the factoriser is seeded with a fixed constant).
